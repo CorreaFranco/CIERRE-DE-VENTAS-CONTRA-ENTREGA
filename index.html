@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Panel interno para cierre de ventas contra entrega por WhatsApp." />
+    <title>Cierre de Ventas Contra Entrega</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__content">
+          <span class="eyebrow">Panel interno WhatsApp / COD</span>
+          <h1>CIERRE DE VENTAS CONTRA ENTREGA</h1>
+          <p>
+            Configura tu oferta, elige el tipo de cliente y copia respuestas listas para Lima, provincia y objeciones.
+          </p>
+        </div>
+
+        <div class="hero__actions" aria-label="Acciones principales">
+          <button class="btn btn--ghost" id="themeToggle" type="button" aria-label="Cambiar modo día u oscuro">
+            🌙 Modo oscuro
+          </button>
+          <button class="btn btn--accent" id="hungryBtn" type="button">
+            🍔 Tengo hambre
+          </button>
+        </div>
+      </header>
+
+      <main class="layout" id="mainLayout">
+        <aside class="sidebar">
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="offerPanel">← Ocultar oferta</button>
+
+          <section class="panel offer-panel" id="offerPanel" aria-labelledby="offerTitle">
+            <div class="section-heading">
+              <span class="section-heading__icon">⚙️</span>
+              <div>
+                <h2 id="offerTitle">Configura Oferta</h2>
+                <p>Estos datos personalizan los guiones. Si dejas algo vacío, se mantiene entre llaves.</p>
+                <div class="offer-summary" id="offerSummary">Oferta sin configurar</div>
+              </div>
+            </div>
+
+            <form class="offer-form" id="offerForm" autocomplete="off">
+              <label class="field">
+                <span>Producto</span>
+                <input id="producto" name="producto" type="text" placeholder="Ej: Cargador portátil 50,000 mAh" />
+              </label>
+
+              <label class="field">
+                <span>Precio oferta</span>
+                <input id="precioOferta" name="precioOferta" type="text" placeholder="Ej: S/149" />
+              </label>
+
+              <label class="field">
+                <span>Precio base / precio tachado</span>
+                <input id="precioBase" name="precioBase" type="text" placeholder="Ej: S/199" />
+              </label>
+
+              <div class="field field--inline">
+                <span>¿Tiene combos?</span>
+                <div class="segmented" role="group" aria-label="Tiene combos">
+                  <button class="segmented__btn" id="combosNo" type="button" data-combos="false">No</button>
+                  <button class="segmented__btn" id="combosSi" type="button" data-combos="true">Sí</button>
+                </div>
+              </div>
+
+              <div class="combo-fields" id="comboFields" hidden>
+                <label class="field">
+                  <span>Combo 1</span>
+                  <input id="combo1" name="combo1" type="text" placeholder="Ej: 1 unidad a S/149" />
+                </label>
+                <label class="field">
+                  <span>Combo 2</span>
+                  <input id="combo2" name="combo2" type="text" placeholder="Ej: 2 unidades a S/279" />
+                </label>
+                <label class="field">
+                  <span>Combo 3</span>
+                  <input id="combo3" name="combo3" type="text" placeholder="Ej: 3 unidades a S/399" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Regalo / bono</span>
+                <input id="regalo" name="regalo" type="text" placeholder="Ej: Parlante G04 de regalo" />
+              </label>
+
+              <details class="advanced-config">
+                <summary>Ajustes opcionales para provincia</summary>
+                <label class="field">
+                  <span>Separación provincia</span>
+                  <input id="separacion" name="separacion" type="text" placeholder="Ej: S/30" />
+                </label>
+                <label class="field">
+                  <span>Agencia principal</span>
+                  <input id="agencia" name="agencia" type="text" placeholder="Ej: Shalom / Olva" />
+                </label>
+                <label class="field">
+                  <span>Ciudad / zona</span>
+                  <input id="ciudad" name="ciudad" type="text" placeholder="Ej: Lima / Provincia" />
+                </label>
+              </details>
+
+              <button class="btn btn--danger btn--full" id="clearOfferBtn" type="button">
+                Limpiar oferta
+              </button>
+            </form>
+          </section>
+
+          <section class="panel mini-help" aria-labelledby="rulesTitle">
+            <h2 id="rulesTitle">Reglas rápidas</h2>
+            <ul>
+              <li>No prometas hora exacta, usa rango.</li>
+              <li>Provincia: explica la separación como compromiso de envío.</li>
+              <li>Si no hay dato configurado, el guion conservará la variable.</li>
+            </ul>
+          </section>
+        </aside>
+
+        <section class="workspace" aria-label="Guiones de cierre">
+          <div class="panel tabs-panel">
+            <div class="client-tabs" id="clientTabs" role="tablist" aria-label="Tipo de cliente">
+              <button class="tab-btn" type="button" data-client="frio">❄️ Cliente frío</button>
+              <button class="tab-btn" type="button" data-client="caliente">🔥 Cliente caliente</button>
+              <button class="tab-btn" type="button" data-client="x">🧪 X</button>
+            </div>
+
+            <div class="client-description" id="clientDescription"></div>
+
+            <div class="sub-tabs" id="sectionTabs" role="tablist" aria-label="Tipo de caso">
+              <button class="sub-tab-btn" type="button" data-section="lima">Lima</button>
+              <button class="sub-tab-btn" type="button" data-section="provincia">Provincia</button>
+              <button class="sub-tab-btn" type="button" data-section="objeciones">Objeciones</button>
+            </div>
+          </div>
+
+          <div class="scripts-header">
+            <div>
+              <span class="eyebrow" id="currentPath">Cliente frío / Lima</span>
+              <h2 id="scriptTitle">Guiones disponibles</h2>
+            </div>
+            <div class="scripts-header__actions">
+              <button class="btn btn--ghost" id="expandAllBtn" type="button">Abrir todo</button>
+              <button class="btn btn--ghost" id="collapseAllBtn" type="button">Cerrar todo</button>
+            </div>
+          </div>
+
+          <div class="script-grid" id="scriptGrid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal" id="hungryModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close-modal></div>
+      <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="hungryTitle">
+        <button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal">×</button>
+        <span class="modal__emoji">🍔</span>
+        <h2 id="hungryTitle">Invítame algo pe causa</h2>
+        <p>Si esta página te ayudó a cerrar más, aquí puedes dejar el Yape listo.</p>
+
+        <div class="yape-card">
+          <div class="qr-box" id="qrBox">
+            <span>QR Yape</span>
+          </div>
+          <div class="yape-data">
+            <strong id="yapeNameView">Nombre del titular</strong>
+            <span id="yapeNumberView">Número de Yape</span>
+            <button class="btn btn--accent btn--full" id="copyYapeBtn" type="button">Copiar Yape</button>
+          </div>
+        </div>
+
+        <details class="advanced-config modal-config">
+          <summary>Editar datos de Yape</summary>
+          <label class="field">
+            <span>Nombre del titular</span>
+            <input id="yapeName" type="text" placeholder="Ej: Franco Correa" />
+          </label>
+          <label class="field">
+            <span>Número de Yape</span>
+            <input id="yapeNumber" type="text" placeholder="Ej: 999 999 999" />
+          </label>
+          <label class="field">
+            <span>URL de imagen QR opcional</span>
+            <input id="yapeQr" type="text" placeholder="Pega aquí una URL de imagen si tienes QR online" />
+          </label>
+        </details>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">✅ Copiado</div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
